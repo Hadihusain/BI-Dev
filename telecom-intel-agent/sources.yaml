@@ -1,0 +1,67 @@
+sources:
+  - name: batelco
+    base_url: https://www.batelco.com
+    seed_urls:
+      - https://www.batelco.com/personal/mobile/
+      - https://www.batelco.com/personal/internet/
+      - https://www.batelco.com/personal/roaming/
+      - https://www.batelco.com/media-center/
+    type: static
+    robots_required: true
+    crawl_depth: 2
+    include_patterns:
+      - "^https://www\\.batelco\\.com"
+    exclude_patterns:
+      - "/cart"
+      - "/login"
+    frequency: daily
+    priority: high
+
+  - name: stc_bahrain
+    base_url: https://www.stc.com.bh
+    seed_urls:
+      - https://www.stc.com.bh/content/stc/bh/en/personal/mobile/plans.html
+      - https://www.stc.com.bh/content/stc/bh/en/personal/internet.html
+      - https://www.stc.com.bh/content/stc/bh/en/personal/roaming.html
+      - https://www.stc.com.bh/content/stc/bh/en/about/media-center.html
+    type: static
+    robots_required: true
+    crawl_depth: 2
+    include_patterns:
+      - "^https://www\\.stc\\.com\\.bh"
+    exclude_patterns:
+      - "/myaccount"
+    frequency: daily
+    priority: high
+
+  - name: zain_bahrain
+    base_url: https://www.bh.zain.com
+    seed_urls:
+      - https://www.bh.zain.com/en/personal/plans/
+      - https://www.bh.zain.com/en/personal/devices/
+      - https://www.bh.zain.com/en/personal/roaming/
+      - https://www.bh.zain.com/en/about-zain/media-center/
+    type: dynamic
+    robots_required: true
+    crawl_depth: 2
+    include_patterns:
+      - "^https://www\\.bh\\.zain\\.com"
+    exclude_patterns:
+      - "/login"
+      - "/checkout"
+    frequency: daily
+    priority: high
+
+  - name: tra_bahrain
+    base_url: https://www.tra.org.bh
+    seed_urls:
+      - https://www.tra.org.bh/en/category/news
+      - https://www.tra.org.bh/en/category/consultations
+    type: static
+    robots_required: true
+    crawl_depth: 1
+    include_patterns:
+      - "^https://www\\.tra\\.org\\.bh"
+    exclude_patterns: []
+    frequency: weekly
+    priority: medium

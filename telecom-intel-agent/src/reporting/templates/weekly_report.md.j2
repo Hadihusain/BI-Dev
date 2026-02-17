@@ -1,0 +1,39 @@
+# Bahrain Telecom Weekly Market Intelligence Report
+
+Period: {{ period_start }} to {{ period_end }}
+
+## Executive Summary
+{% for b in summary_bullets %}- {{ b }}
+{% endfor %}
+
+## Key Changes by Competitor
+{% for c in changes %}- **{{ c.source_name }}** | {{ c.change_type }} | impact {{ c.impact_score }}  
+  {{ c.change_summary }}  
+  Evidence: {{ c.url }}
+{% endfor %}
+
+## Offer/Plan Comparison (Extracted)
+| Source | Category | Plan/Offer | Price | Duration | URL |
+|---|---|---|---:|---|---|
+{% for o in offers %}| {{ o.source_name }} | {{ o.category }} | {{ o.plan_name }} | {{ o.price or '' }} {{ o.currency or '' }} | {{ o.duration or '' }} | {{ o.url }} |
+{% endfor %}
+
+## Messaging & Campaign Themes
+{% for t in themes %}- {{ t }}
+{% endfor %}
+
+## Social Trends
+{% for s in social %}- {{ s.brand }} on {{ s.platform }}: mentions={{ s.mentions_count }}, hashtags={{ s.top_hashtags }}, sentiment={{ s.sentiment_score }}
+{% endfor %}
+
+## Gaps & Opportunities for Batelco
+{% for g in gaps %}- {{ g }}
+{% endfor %}
+
+## Recommended Actions
+{% for r in recommendations %}- {{ r.rank }}. {{ r.action }} — {{ r.rationale }}
+{% endfor %}
+
+## Appendix: Evidence Links
+{% for e in evidence_links %}- {{ e }}
+{% endfor %}
